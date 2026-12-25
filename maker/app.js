@@ -3,9 +3,11 @@ import { PALETTES } from './palettes.js';
 import { tileSvg } from './render.js';
 import { TILINGS, rectangle } from './tilings.js';
 import { fromHash, toHash } from './link.js';
+import { heightMap, png16 } from './height.js';
 
 const COLOR_LABELS = { ground: 'Shapes', star: 'Stars', accent: 'Accent', small: 'Small shapes', line: 'Lines', edge: 'Line edge' };
 const DOWNLOAD_WIDTH = 1600;
+const HEIGHT_MAP_SIZE = 2048;
 const START = { tiling: 'palace', angle: 60, band: 0.09, zoom: 84, inner: true, core: true, colors: PALETTES.lapis };
 const $ = (id) => document.getElementById(id);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -56,6 +58,12 @@ function surprise() {
   });
 }
 
+function saveAs(blob, name) {
+  const url = URL.createObjectURL(blob);
+  Object.assign(document.createElement('a'), { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
 async function download() {
   const { svg, height } = tile(DOWNLOAD_WIDTH);
   const image = new Image();
@@ -65,9 +73,16 @@ async function download() {
   canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('The browser could not create the PNG');
-  const url = URL.createObjectURL(blob);
-  Object.assign(document.createElement('a'), { href: url, download: `islamic-pattern-${state.tiling}-${state.angle}.png` }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  saveAs(blob, `islamic-pattern-${state.tiling}-${state.angle}.png`);
+}
+
+async function downloadHeight() {
+  $('status').textContent = 'Making the height map…';
+  // Two frames let the message appear before the heavy work starts.
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const style = $('relief').value;
+  const blob = await png16(heightMap(toDesign(state), style, HEIGHT_MAP_SIZE));
+  saveAs(blob, `islamic-height-${style}-${state.tiling}-${state.angle}.png`);
 }
 
 /** Runs a button action and tells the user how it went. */
@@ -113,5 +128,6 @@ for (const id of ['inner', 'core']) $(id).addEventListener('change', (e) => upda
 $('random').addEventListener('click', surprise);
 $('share').addEventListener('click', report(copyLink, 'Link copied. It opens this exact pattern.', 'Could not copy. The link is in the address bar.'));
 $('save').addEventListener('click', report(download, 'Saved. Place copies side by side, or use it as a pattern fill.', 'The download failed. Try another browser.'));
+$('saveHeight').addEventListener('click', report(downloadHeight, 'Saved. Load it as non-color data in Blender, ZBrush or Substance.', 'The height map failed. Try another browser.'));
 addEventListener('hashchange', () => update(fromHash(location.hash)));
 update({});

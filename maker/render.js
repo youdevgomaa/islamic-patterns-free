@@ -8,7 +8,7 @@ const path = (points) => `M${points.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')
 const line = ([p, q]) => `M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}`;
 
 /** Shapes of one repeat rectangle in pixels, including neighbours that reach into it. */
-function layout({ tiling, angle, reach }, width) {
+export function layout({ tiling, angle, reach }, width) {
   const spec = TILINGS[tiling];
   const box = rectangle(spec);
   const k = width / box.width;
@@ -44,7 +44,7 @@ function strokes(shapes, hasCore) {
 }
 
 /** Pointed star in the middle of a large rosette, turned half a step. */
-function coreShape({ center, sides }, inner) {
+export function coreShape({ center, sides }, inner) {
   const outer = inner.points.map((p) => add(center, scale(sub(p, center), 0.72)));
   const inset = outer.map((p) => add(center, scale(rotate(sub(p, center), 180 / sides), 0.62)));
   return outer.flatMap((p, i) => [p, inset[i]]);

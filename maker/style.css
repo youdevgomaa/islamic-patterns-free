@@ -10,6 +10,7 @@ label{display:block}
 input[type=range]{width:100%;margin-top:8px;accent-color:#D9A441}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 button{font:inherit;color:inherit;background:#163B66;border:1px solid transparent;border-radius:9px;padding:8px 11px;cursor:pointer}
+select{font:inherit;color:inherit;background:#0B2545;border:1px solid #315a86;border-radius:9px;padding:8px}
 button:hover{background:#1E4C80}
 button[aria-pressed=true]{background:#D9A441;color:#0B2545;font-weight:600}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
