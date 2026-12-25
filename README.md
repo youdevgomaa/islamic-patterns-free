@@ -1,6 +1,6 @@
 # Free Islamic geometric patterns
 
-**[Make your own pattern in the browser](https://youdevgomaa.github.io/islamic-patterns-free/)**: pick a grid, turn the star angle, choose colors, and download a seamless PNG. No signup.
+**[Make your own pattern in the browser](https://youdevgomaa.github.io/islamic-patterns-free/)**: pick a grid, turn the star angle, choose colors, and download a seamless PNG or a 16-bit height map for Blender and ZBrush. No signup.
 
 Three seamless Islamic geometric patterns as SVG and PNG. Free for personal and commercial work, no credit needed.
 
@@ -17,6 +17,14 @@ body { background: url("06-eight-and-four-lapis.svg"); background-size: 320px; }
 ```
 
 To change the colors, open the SVG and replace the hex values.
+
+## Free stamp brushes
+
+[`brushes/free-islamic-brushes.abr`](brushes/free-islamic-brushes.abr) has three Photoshop stamp brushes at 2000 px: a medallion, a mihrab arch and a star. The same stamps are there as transparent PNG for any other app.
+
+[![102 Islamic stamp brushes](brushes/preview/cover.jpg)](https://yoyogomaa.gumroad.com/l/islamic-brushes)
+
+The full set is **[102 Islamic Stamp Brushes](https://yoyogomaa.gumroad.com/l/islamic-brushes)**.
 
 ## The full pack
 
@@ -38,4 +46,4 @@ node --test
 
 Patterns you make in the browser are yours to use in any project. The maker's code is free to read and learn from; please ask before you republish it.
 
-The files in `svg` and `png` are free to use and edit in any project, including commercial ones. Please don't resell or repackage the files themselves. The images in `preview` are for display only.
+The files in `svg`, `png` and `brushes` are free to use and edit in any project, including commercial ones. Please don't resell or repackage the files themselves. The images in the `preview` folders are for display only.
