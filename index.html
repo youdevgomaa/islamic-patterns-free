@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Islamic pattern maker: free seamless geometric patterns</title>
+<meta name="description" content="Make your own seamless Islamic geometric pattern. Pick a grid, turn the star angle, choose colors and download a PNG. Free, no signup.">
+<meta property="og:title" content="Islamic pattern maker">
+<meta property="og:description" content="Pick a grid, turn the star angle, choose colors, download a seamless PNG. Free, no signup.">
+<meta property="og:image" content="https://youdevgomaa.github.io/islamic-patterns-free/preview/patterns.jpg">
+<meta property="og:url" content="https://youdevgomaa.github.io/islamic-patterns-free/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="svg/23-small-star-lapis.svg">
+<link rel="stylesheet" href="maker/style.css">
+</head>
+<body>
+<div id="stage" role="img" aria-label="Your pattern"></div>
+<form id="panel" onsubmit="return false">
+  <h1>Islamic pattern maker</h1>
+  <fieldset><legend>Grid</legend><div id="grids" class="chips"></div></fieldset>
+  <label>Star angle <output id="angleOut"></output><input id="angle" type="range" step="0.5"></label>
+  <label>Line width <input id="band" type="range" min="0.03" max="0.2" step="0.005"></label>
+  <label>Zoom <input id="zoom" type="range" min="30" max="180" step="1"></label>
+  <div id="stars" class="checks"><label><input id="inner" type="checkbox"> Inner star</label><label><input id="core" type="checkbox"> Center star</label></div>
+  <fieldset><legend>Colors</legend><div id="palettes" class="chips"></div><div id="colors"></div></fieldset>
+  <div class="actions"><button id="random" type="button">Surprise me</button><button id="share" type="button">Copy link</button><button id="save" type="button" class="main">Download PNG</button></div>
+  <p id="status" role="status"></p>
+  <p class="more">The PNG repeats with no visible seam and is free for any project.<br>Need vectors? <a href="https://yoyogomaa.gumroad.com/l/islamic-patterns">Get 30 patterns as SVG, with wallpapers and Ramadan frames, for $9</a>.</p>
+</form>
+<script type="module" src="maker/app.js"></script>
+</body>
+</html>

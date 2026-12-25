@@ -1,5 +1,7 @@
 # Free Islamic geometric patterns
 
+**[Make your own pattern in the browser](https://youdevgomaa.github.io/islamic-patterns-free/)**: pick a grid, turn the star angle, choose colors, and download a seamless PNG. No signup.
+
 Three seamless Islamic geometric patterns as SVG and PNG. Free for personal and commercial work, no credit needed.
 
 | Eight and Four | Garden Star | Small Star |
@@ -24,6 +26,16 @@ To change the colors, open the SVG and replace the hex values.
 
 ![All 30 patterns](preview/patterns.jpg)
 
+## How it works
+
+The maker uses the "polygons in contact" method described by E. H. Hankin. It covers the plane with regular shapes, sends two rays from the middle of every edge, and joins them where they meet. Changing the angle of the rays turns one grid into many patterns. The code is plain JavaScript in `maker/`, with no dependencies.
+
+```bash
+node --test
+```
+
 ## License
+
+Patterns you make in the browser are yours to use in any project. The maker's code is free to read and learn from; please ask before you republish it.
 
 The files in `svg` and `png` are free to use and edit in any project, including commercial ones. Please don't resell or repackage the files themselves. The images in `preview` are for display only.
